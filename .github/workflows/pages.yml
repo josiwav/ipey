@@ -1,8 +1,8 @@
-name: Publicar en GitHub Pages (manual)
+name: Verificar Ipey y publicar Pages (manual)
 
-# Publicación explícita desde la interfaz o modificando el archivo de solicitud.
-# Los cambios normales de código no despliegan la web.
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -19,26 +19,37 @@ permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: ${{ github.event_name == 'pull_request' && format('ipey-pr-{0}', github.event.pull_request.number) || 'github-pages' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: ${{ github.event_name == 'push' || inputs.publicar }}
+    if: ${{ github.event_name != 'workflow_dispatch' || (inputs.publicar && github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
+    env:
+      IPEY_SITE_URL: ${{ vars.IPEY_SITE_URL }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:pages
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: ${{ github.event_name != 'pull_request' }}
         with:
           path: dist
+          include-hidden-files: true
+
   deploy:
+    if: ${{ github.event_name != 'pull_request' }}
     needs: build
     permissions:
       pages: write
@@ -48,8 +59,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Configurar Pages (debe estar habilitado previamente con autorización)
-        uses: actions/configure-pages@v5
-      - name: Publicar
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

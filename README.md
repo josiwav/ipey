@@ -2,9 +2,9 @@
 
 Catálogo responsive de streaming y gaming con React 19, TypeScript, Vite y Lucide. Funciona sin backend, registro ni pagos. Los fondos del kit visual, los logotipos y la fuente Inter se sirven localmente; no carga imágenes ni fuentes de terceros en tiempo de ejecución.
 
-[**Ver la web de Ipey**](https://josiasromero030-a11y.github.io/ipey/) | [Streaming](https://josiasromero030-a11y.github.io/ipey/#/streaming) | [Juegos](https://josiasromero030-a11y.github.io/ipey/#/juegos)
+[**Ver la web de Ipey**](https://josiwav.github.io/ipey/) | [Streaming](https://josiwav.github.io/ipey/streaming/) | [Juegos](https://josiwav.github.io/ipey/juegos/)
 
-La tienda integra el hero y los fondos aprobados. La [integración del kit visual v3](docs/INTEGRACION-KIT-V3.md) se conserva como historial.
+La compilación prepara páginas estáticas para Inicio, las categorías, los productos y la información comercial. La tienda integra el hero y los fondos aprobados. La [integración del kit visual v3](docs/INTEGRACION-KIT-V3.md) se conserva como historial.
 
 ## Desarrollo
 
@@ -32,11 +32,13 @@ Las tarjetas y fichas usan los fondos y logotipos locales de public/recursos. El
 - `src/pages/`: Inicio, catálogo, detalle y páginas informativas.
 - `src/styles/`: tokens, base, componentes compartidos, páginas y composición independiente de escritorio/móvil.
 - `src/commerce.test.ts`, `e2e/`: pruebas de negocio y navegador.
-- La identidad vuelve a ser Ipey, con una marca vectorial original compartida. El resto de la configuración comercial permanece pendiente.
+- `src/site.ts` y `scripts/generate-pages.tsx`: origen canónico, metadatos, HTML estático, sitemap y robots.
 
-Para habilitar una modalidad, configurar un precio numérico mayor que cero y `available: true`; el producto debe tener `active: true`. Cambiar condiciones y características con información comercial comprobada. La moneda se centraliza en `business.currency`; todos los precios usan esa moneda. `previousPrice` solo produce una promoción si supera al precio actual y el producto tiene `offer: true` y la variante está disponible. Los precios desconocidos son `null`. No hay descuentos o beneficios inventados. Desactivar un producto con `active: false`. Nuevos juegos usan `category: 'gaming'` y variantes con `diamonds`; siguen el flujo de ID de jugador. Para otros tipos de identificador será necesario ampliar su validación.
+Para habilitar una modalidad, configurar un precio numérico mayor que cero y `available: true`; el producto debe tener `active: true`. Cambiar condiciones y características con información comercial comprobada. La moneda se centraliza en `business.currency`; todos los precios usan esa moneda. `previousPrice` solo produce una promoción si supera al precio actual y el producto tiene `offer: true` y la variante está disponible. Los precios desconocidos son `null` y se muestran como «Consultar precio». No hay descuentos o beneficios inventados. Desactivar un producto con `active: false`. Nuevos juegos usan `category: 'gaming'` y variantes con `diamonds`; siguen el flujo de ID de jugador. Para otros tipos de identificador será necesario ampliar su validación.
 
-WhatsApp: sustituir `NUMERO_WHATSAPP_PENDIENTE` por el número internacional con código de país, solo dígitos, sin `+`, espacios o guiones (8–15 dígitos). El número no es una credencial. Mientras no sea válido, el contacto y el resumen muestran configuración pendiente. WhatsApp abre un borrador: el usuario confirma el envío. No hay API de envío ni verificación remota del ID de jugador.
+El contacto de WhatsApp se configura una sola vez en `business.whatsapp` dentro de `src/catalog.ts`. El número se escribe en formato internacional, solo dígitos. Las consultas sin precio abren un borrador con el producto y la modalidad; una solicitud de Free Fire solo pide el ID de jugador cuando tiene precio válido y disponibilidad confirmada. El cliente decide cuándo enviar el mensaje.
+
+En `business.purchasePolicies`, deja en `null` las políticas de pago, entrega, cancelación y garantías que aún no se hayan confirmado. La página de condiciones solo muestra los textos que completes. Revisa también el responsable legal, la moneda, las modalidades, las condiciones por producto y la privacidad antes de habilitar ventas.
 
 ## Publicación en GitHub Pages
 
@@ -47,13 +49,15 @@ Una vez que el propietario autorice expresamente la publicación:
 1. En el repositorio, abrir Settings → Pages y elegir GitHub Actions como origen.
 2. En Actions, elegir **Publicar en GitHub Pages (manual)** → Run workflow, seleccionar `main` y marcar `publicar`.
 3. Como alternativa desde Codex, tras la autorización del propietario y las verificaciones, actualizar `requested_at` y `reason` de `.github/pages-publication.json`, incluir los cambios aprobados en un commit y subirlo a `main`. La modificación de ese archivo dispara la publicación sin usar la API de GitHub.
-4. El workflow instala con `npm ci`, ejecuta las pruebas comerciales, compila, sube `dist/` y despliega en el entorno `github-pages`.
+4. El workflow verifica los pull requests con las pruebas comerciales, la compilación, Playwright y las rutas estáticas. Las ejecuciones de publicación pasan esas mismas comprobaciones antes de subir `dist/` y desplegar en `github-pages`.
 5. Obtener la URL real del resultado del despliegue; abrir Inicio, Streaming y Juegos, recargar sus rutas y comprobar recursos y consola.
 6. Solo después de verificar esa URL, agregar al inicio de este README un enlace destacado **Ver la web** con la dirección real y guardar el cambio en `main`.
 
 No se requiere añadir credenciales al código. El workflow usa el `GITHUB_TOKEN` temporal administrado por Actions y permisos limitados al despliegue. La activación de Pages necesita permisos administrativos del repositorio; ejecutar el workflow necesita permisos de Actions. No se cambia la visibilidad del repositorio.
 
-`base: './'` y rutas hash (`#/streaming`, `#/juegos`, `#/producto/netflix`) permiten recursos relativos y recargas bajo `/ipey/` sin reglas de reescritura. El contenido compilado se ha verificado localmente bajo ese prefijo; eso no equivale a verificar una URL pública.
+La URL canónica predeterminada es `https://josiwav.github.io/ipey/`. El build crea archivos `index.html` para rutas como `/ipey/streaming/` y `/ipey/producto/netflix/`. GitHub Pages sirve esos directorios sin reescrituras. Las URLs antiguas con `#/` siguen abriendo la página correspondiente cuando se ejecuta JavaScript. Los fragmentos no se envían al servidor, por lo que el sitemap enumera únicamente las rutas limpias.
+
+Si en el futuro se configura un dominio propio, define `IPEY_SITE_URL` con la URL HTTPS y el prefijo reales, tanto en la compilación local como en las variables de Actions. Configura el dominio y DNS en GitHub Pages antes de publicar. GitHub Pages sirve `robots.txt` bajo el prefijo del proyecto; los buscadores aplican el archivo del origen cuando está en la raíz. Envía el sitemap del proyecto a Search Console tras comprobar el dominio.
 
 ## Presentación
 
@@ -86,12 +90,13 @@ Para regenerarlas, en una terminal ejecutar `npm run build` y `npm run preview -
 ## Validación
 
 - `npm run build`: TypeScript y compilación de producción.
-- `npm test`: 6 pruebas comerciales.
-- `npm run test:e2e`: 46 pruebas de navegador en escritorio, móvil, tablet y once tamaños de composición; incluye la independencia entre fondo y logo al cambiar sus medidas o su `src`, tokens e Inter real, además de los recorridos comerciales.
+- `npm test`: pruebas comerciales para solicitudes, consultas y enlaces.
+- `npm run test:e2e`: pruebas de navegador en escritorio, móvil y tablet, con navegación limpia y antigua, consultas, solicitudes y diseño responsive.
+- `npm run test:pages`: comprueba las páginas, el sitemap, las rutas directas y los enlaces antiguos en la compilación de producción.
 - `npm run screenshots`: genera 30 capturas de producción y dos comparaciones con las referencias; verifica `/ipey/`, recarga de rutas, fondos `<img>`, logotipos, errores y desbordamiento. Guarda métricas en `docs/capturas/kit-v3/verificacion.json`.
 
-No se envían mensajes de WhatsApp en las pruebas. La prueba de contratación usa datos ficticios aislados; los precios y el número publicados siguen pendientes. La emulación móvil en Chromium no sustituye pruebas en dispositivos físicos Android o iPhone.
+Las pruebas verifican los enlaces de WhatsApp sin enviar mensajes. La prueba de contratación usa precios ficticios aislados del catálogo comercial. La emulación móvil en Chromium no sustituye pruebas en dispositivos físicos Android o iPhone.
 
 ## Antes de abrir las ventas
 
-Completar precios, moneda, modalidades autorizadas, disponibilidad, características, región/compatibilidad, plazos, entrega, cancelaciones, reembolsos, identidad y contacto del responsable, privacidad y número de WhatsApp. Revisar el uso comercial de las plataformas. La tienda no afirma afiliación oficial. No se guardan pedidos ni IDs en almacenamiento del navegador o servidor; al continuar a WhatsApp el usuario comparte el resumen con ese servicio. Ajustar políticas al negocio y jurisdicción antes de vender.
+Confirmar precios, moneda, modalidades autorizadas, disponibilidad, características, región y compatibilidad, métodos de pago, plazos, entrega, cancelaciones, reembolsos, garantías, identidad del responsable y privacidad. Revisar el uso comercial de las plataformas. La tienda no afirma afiliación oficial. No se guardan pedidos ni IDs en almacenamiento del navegador o servidor; al continuar a WhatsApp el usuario comparte el resumen con ese servicio. Ajustar políticas al negocio y jurisdicción antes de vender.

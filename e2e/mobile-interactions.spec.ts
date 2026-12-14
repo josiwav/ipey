@@ -74,7 +74,7 @@ test('ID, condiciones y acción del resumen siguen accesibles con menos altura',
  const id=page.getByRole('textbox',{name:'ID de jugador',exact:true});
  await id.fill('12345678');await id.scrollIntoViewIfNeeded();await expect(id).toBeInViewport();
  await page.getByText('Condiciones del servicio',{exact:true}).click();
- await expect(page.getByText('Verifica el ID antes de solicitar una recarga.',{exact:false})).toBeVisible();
+ await expect(page.getByText('Consulta la región y la compatibilidad antes de solicitar una recarga.',{exact:false})).toBeVisible();
  await page.getByRole('button',{name:'Revisar solicitud',exact:true}).click();
  const action=page.getByRole('link',{name:'Continuar a WhatsApp',exact:true});await action.scrollIntoViewIfNeeded();
  await expect(action).toBeInViewport();

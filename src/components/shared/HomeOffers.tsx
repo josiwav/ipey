@@ -1,3 +1,4 @@
+import { hrefFor } from '../../routing';
 import type { Product } from '../../catalog';
 import { money, promotionalVariants } from '../../commerce';
 import { heroPanels, serviceVisual } from '../../data/visualAssets';
@@ -27,7 +28,7 @@ export function HomeOffers({ products }: { products: Product[] }) {
                   <s aria-label="Precio anterior">{money(variant.previousPrice!)}</s>
                   <strong aria-label="Precio de oferta">{money(variant.price)}</strong>
                 </p>
-                <a href={`#/producto/${product.id}`} className="button secondary">Ver oferta</a>
+                <a href={hrefFor(`/producto/${product.id}`)} className="button secondary">Ver oferta</a>
               </div>
             </article>
           );

@@ -3,10 +3,11 @@ interface ArtworkBackgroundProps {
   mobileSrc?: string;
   priority?: boolean;
   shade?: boolean;
+  lazy?: boolean;
 }
 
 /** Artwork and contrast are separate from logos and interactive HTML. */
-export function ArtworkBackground({ src, mobileSrc, priority = false, shade = true }: ArtworkBackgroundProps) {
+export function ArtworkBackground({ src, mobileSrc, priority = false, shade = true, lazy = false }: ArtworkBackgroundProps) {
   const artwork = (
     <img
       className="visual-background ipey-cover__background"
@@ -15,6 +16,7 @@ export function ArtworkBackground({ src, mobileSrc, priority = false, shade = tr
       aria-hidden="true"
       draggable="false"
       decoding="async"
+      loading={lazy ? 'lazy' : undefined}
       fetchPriority={priority ? 'high' : undefined}
     />
   );

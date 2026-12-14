@@ -10,7 +10,7 @@ export async function demoCatalog(page:Page){
 export async function imagesReady(page:Page){
  await page.evaluate(async()=>{
   await document.fonts.ready;
-  await Promise.all([...document.images].map(img=>img.decode()));
+  await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()}));
   for(const artwork of document.querySelectorAll('.artwork')){
    const image=artwork.querySelector<HTMLImageElement>('img.visual-background');
    if(!image?.naturalWidth)throw new Error('Falta la imagen independiente de una portada');

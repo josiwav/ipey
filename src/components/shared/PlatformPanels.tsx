@@ -11,7 +11,7 @@ export function PlatformPanels() {
           key={id}
           style={{ '--panel': index + 1, '--tone': tone, '--focus': focus } as CSSProperties}
         >
-          <ArtworkBackground src={art} priority shade={false} />
+          <ArtworkBackground src={art} priority={index === 0} shade={false} />
         </div>
       ))}
     </div>
