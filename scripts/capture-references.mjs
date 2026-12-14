@@ -12,7 +12,7 @@ async function ready(page){
   await document.fonts.ready;
   await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()}));
   for(const artwork of document.querySelectorAll('.artwork')){
-   const img=artwork.querySelector(':scope > img.visual-background');
+   const img=artwork.querySelector('img.visual-background');
    if(!img?.naturalWidth||getComputedStyle(img).objectFit!=='cover')throw new Error('Portada sin fondo independiente correctamente cargado');
   }
  });
