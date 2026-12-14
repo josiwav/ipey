@@ -15,13 +15,14 @@
       "tone": "#39161b",
       "service": {
         "title": "Stranger Things 5",
-        "art": "recursos/servicios/netflix-escritorio.jpg",
+        "art": "recursos/servicios/netflix-escritorio.webp",
         "source": "https://www.netflix.com/tudum/articles/stranger-things-5-finale-trailer",
-        "focus": "64% center"
+        "focus": "64% center",
+        "cardArt": "recursos/servicios/netflix-tarjeta.webp"
       },
       "hero": {
         "title": "Wednesday",
-        "art": "recursos/hero/netflix.jpg",
+        "art": "recursos/hero/netflix.webp",
         "source": "https://www.netflix.com/tudum/articles/wednesday-season-2-teaser-photos",
         "focus": "34% center"
       }
@@ -33,13 +34,14 @@
       "tone": "#192c48",
       "service": {
         "title": "Loki",
-        "art": "recursos/servicios/disney-escritorio.jpeg",
+        "art": "recursos/servicios/disney-escritorio.webp",
         "source": "https://press.disneyplus.com/disney-plus/loki/images",
-        "focus": "63% center"
+        "focus": "63% center",
+        "cardArt": "recursos/servicios/disney-tarjeta.webp"
       },
       "hero": {
         "title": "Andor",
-        "art": "recursos/hero/disney.jpeg",
+        "art": "recursos/hero/disney.webp",
         "source": "https://press.disneyplus.com/disney-plus/andor/images",
         "focus": "63% center"
       }
@@ -51,13 +53,14 @@
       "tone": "#2e243f",
       "service": {
         "title": "House of the Dragon",
-        "art": "recursos/servicios/hbo-escritorio.jpg",
+        "art": "recursos/servicios/hbo-escritorio.webp",
         "source": "https://press.wbd.com/media-release/hbo-releases-first-official-images-house-dragon",
-        "focus": "65% center"
+        "focus": "65% center",
+        "cardArt": "recursos/servicios/hbo-tarjeta.webp"
       },
       "hero": {
         "title": "The Last of Us",
-        "art": "recursos/hero/hbo.jpg",
+        "art": "recursos/hero/hbo.webp",
         "source": "https://press.wbd.com/us/image/louep207072324lh0205?language_content_entity=en",
         "focus": "70% center"
       }
@@ -69,9 +72,10 @@
       "tone": "#433225",
       "service": {
         "title": "Jujutsu Kaisen",
-        "art": "recursos/servicios/crunchyroll-escritorio.jpg",
+        "art": "recursos/servicios/crunchyroll-escritorio.webp",
         "source": "https://www.crunchyroll.com/news/guides/2026/1/6/jujutsu-kaisen-season-3-where-to-watch-guide",
-        "focus": "62% center"
+        "focus": "62% center",
+        "cardArt": "recursos/servicios/crunchyroll-tarjeta.webp"
       },
       "hero": {
         "title": "Naruto Shippuden · Arte oficial del anime",
@@ -87,13 +91,14 @@
       "tone": "#143529",
       "service": {
         "title": "Spotify Premium",
-        "art": "recursos/servicios/spotify-escritorio.jpg",
+        "art": "recursos/servicios/spotify-escritorio.webp",
         "source": "https://www.spotify.com/ni/premium/",
-        "focus": "67% center"
+        "focus": "67% center",
+        "cardArt": "recursos/servicios/spotify-tarjeta.webp"
       },
       "hero": {
         "title": "Viva Latino · Rauw Alejandro",
-        "art": "recursos/hero/spotify.jpg",
+        "art": "recursos/hero/spotify.webp",
         "source": "https://newsroom.spotify.com/2025-09-15/viva-latino-10th-anniversary-latin-music-growth/",
         "focus": "50% center"
       }
@@ -105,14 +110,14 @@
       "tone": "#22344e",
       "service": {
         "title": "Portada oficial",
-        "art": "recursos/servicios/free-fire-escritorio.jpg",
-        "mobileArt": "recursos/servicios/free-fire-movil.jpg",
+        "art": "recursos/servicios/free-fire-escritorio.webp",
+        "mobileArt": "recursos/servicios/free-fire-movil.webp",
         "source": "https://ff.garena.com/es",
         "focus": "68% center"
       },
       "hero": {
         "title": "Winterlands: Dreamspace",
-        "art": "recursos/hero/free-fire.jpeg",
+        "art": "recursos/hero/free-fire.webp",
         "source": "https://ff.garena.com/en/article/1571",
         "focus": "94% center"
       }
@@ -126,13 +131,13 @@
       "type": "logo"
     },
     {
-      "path": "recursos/servicios/netflix-escritorio.jpg",
+      "path": "recursos/servicios/netflix-escritorio.webp",
       "original": "https://dnm.nflximg.net/api/v6/a01MIaQTUgSJoLaS_OCn68Eg3hU/AAAAQQRo6gQcJ3OvCV155wgPB9FuolZV1V0PFk879TL6kJALbh6GheSJkXwOb3QVXOskFD27O2hDd_dsrZDcVHUzti6r0j43kt-FWhT3v4zqPDIweXLO7ShSCrmAq3g_fLl_hrEL5fVZ-W7zPHldsURWRxsx.jpg?r=922",
       "source": "https://www.netflix.com/tudum/articles/stranger-things-5-finale-trailer",
       "type": "fondo de servicio"
     },
     {
-      "path": "recursos/hero/netflix.jpg",
+      "path": "recursos/hero/netflix.webp",
       "original": "https://dnm.nflximg.net/api/v6/a01MIaQTUgSJoLaS_OCn68Eg3hU/AAAAQWcoVnIWgBhBEG3YaILdVhl2H16IWmV2A5ryMMljViZ6QfUWPJ1tSt6Bwon8RUS31sESaIR_SQGEl_nKoQ2Az6tBjUQ7hA1NyyPDqolHv1VoKpF7jFoFsehO8MSNg1fx69heBgiCZoSu6oymWzicHPoo.jpg?r=df8",
       "source": "https://www.netflix.com/tudum/articles/wednesday-season-2-teaser-photos",
       "type": "fondo de hero"
@@ -144,13 +149,13 @@
       "type": "logo"
     },
     {
-      "path": "recursos/servicios/disney-escritorio.jpeg",
+      "path": "recursos/servicios/disney-escritorio.webp",
       "original": "https://lumiere-a.akamaihd.net/v1/images/tra8660_105_trl_comp_v004_7f1c1cb3.jpeg?region=491%2C0%2C2858%2C1608",
       "source": "https://press.disneyplus.com/disney-plus/loki/images",
       "type": "fondo de servicio"
     },
     {
-      "path": "recursos/hero/disney.jpeg",
+      "path": "recursos/hero/disney.webp",
       "original": "https://lumiere-a.akamaihd.net/v1/images/pgm-ff-000012_a_4b9711e4.jpeg?region=492%2C0%2C2856%2C1607",
       "source": "https://press.disneyplus.com/disney-plus/andor/images",
       "type": "fondo de hero"
@@ -162,13 +167,13 @@
       "type": "logo"
     },
     {
-      "path": "recursos/servicios/hbo-escritorio.jpg",
+      "path": "recursos/servicios/hbo-escritorio.webp",
       "original": "https://static.cdn.turner.com/styles/header_image_1500x500_cropped/s3/2021-05/Daemon_Rhaenyra.jpg?h=efe7297c&itok=EK4NHNEF",
       "source": "https://press.wbd.com/media-release/hbo-releases-first-official-images-house-dragon",
       "type": "fondo de servicio"
     },
     {
-      "path": "recursos/hero/hbo.jpg",
+      "path": "recursos/hero/hbo.webp",
       "original": "https://static.cdn.turner.com/styles/scale_792/s3/images/2025-05/bella-ramsey_15.jpg?itok=ffkRUXC3",
       "source": "https://press.wbd.com/us/image/louep207072324lh0205?language_content_entity=en",
       "type": "fondo de hero"
@@ -180,7 +185,7 @@
       "type": "logo"
     },
     {
-      "path": "recursos/servicios/crunchyroll-escritorio.jpg",
+      "path": "recursos/servicios/crunchyroll-escritorio.webp",
       "original": "https://a.storyblok.com/f/178900/1504x846/d9c2127acc/jujutsu-kaisen-season-3-yuji-vs-yuta.jpg/m/1200x0/filters:quality(95)format(webp)",
       "source": "https://www.crunchyroll.com/news/guides/2026/1/6/jujutsu-kaisen-season-3-where-to-watch-guide",
       "type": "fondo de servicio"
@@ -198,13 +203,13 @@
       "type": "logo"
     },
     {
-      "path": "recursos/servicios/spotify-escritorio.jpg",
+      "path": "recursos/servicios/spotify-escritorio.webp",
       "original": "https://wwwmarketing.scdn.co/static/images/premium/voyager/latam/hero-desktop-poster.jpg",
       "source": "https://www.spotify.com/ni/premium/",
       "type": "fondo de servicio"
     },
     {
-      "path": "recursos/hero/spotify.jpg",
+      "path": "recursos/hero/spotify.webp",
       "original": "https://storage.googleapis.com/pr-newsroom-wp/1/2025/09/viva-latino-rauw-alejandro-sticker-type-a-cover-2.jpg",
       "source": "https://newsroom.spotify.com/2025-09-15/viva-latino-10th-anniversary-latin-music-growth/",
       "type": "fondo de hero"
@@ -216,19 +221,19 @@
       "type": "logo"
     },
     {
-      "path": "recursos/servicios/free-fire-escritorio.jpg",
+      "path": "recursos/servicios/free-fire-escritorio.webp",
       "original": "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/20269/6b0b45e2727f6314d49d4d50a9028c8f.jpg",
       "source": "https://ff.garena.com/es",
       "type": "fondo de servicio"
     },
     {
-      "path": "recursos/servicios/free-fire-movil.jpg",
+      "path": "recursos/servicios/free-fire-movil.webp",
       "original": "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/20269/53c120cc950c9ead6beb2f5f6d8aadff.jpg",
       "source": "https://ff.garena.com/es",
       "type": "fondo móvil de servicio"
     },
     {
-      "path": "recursos/hero/free-fire.jpeg",
+      "path": "recursos/hero/free-fire.webp",
       "original": "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202512/3c34549cbf5100a82e53b3ffecbdbcb3.jpeg",
       "source": "https://ff.garena.com/en/article/1571",
       "type": "fondo de hero"

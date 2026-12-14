@@ -1,10 +1,11 @@
+import { hrefFor } from '../../routing';
 import { ArrowRight, Gem, Package } from 'lucide-react';
 import type { Product } from '../../catalog';
 import { ServiceArtwork } from './ServiceArtwork';
 
 export function GamingArtwork({ product }: { product: Product }) {
   return (
-    <a className="gaming-artwork artwork artwork-free-fire" href={`#/producto/${product.id}`} aria-label={`Ver ${product.name}`}>
+    <a className="gaming-artwork artwork artwork-free-fire" href={hrefFor(`/producto/${product.id}`)} aria-label={`Ver ${product.name}`}>
       <ServiceArtwork id={product.id} name={product.name} />
     </a>
   );
@@ -27,7 +28,7 @@ export function GamingCopy({ product, desktop = false }: { product: Product; des
 
 export function GamingAction({ product }: { product: Product }) {
   return (
-    <a className="button gaming-action" href={`#/producto/${product.id}`} aria-label={`Ver paquetes de ${product.name}`}>
+    <a className="button gaming-action" href={hrefFor(`/producto/${product.id}`)} aria-label={`Ver paquetes de ${product.name}`}>
       <Package className="gaming-action-icon" size={18} aria-hidden="true" />
       Ver paquetes
       <ArrowRight size={20} aria-hidden="true" />

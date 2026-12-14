@@ -1,25 +1,27 @@
+import { hrefFor } from '../../routing';
 import { ChevronRight } from 'lucide-react';
 import type { Product } from '../../catalog';
 import { money, promotion, purchasable } from '../../commerce';
 import { ServiceArtwork } from './ServiceArtwork';
 
 export function ServiceCard({
-  product, horizontal = false, compact = false,
+  product, horizontal = false, compact = false, priority = false,
 }: {
   product: Product;
   horizontal?: boolean;
   compact?: boolean;
+  priority?: boolean;
 }) {
   const prices = product.variants.filter(variant => purchasable(product, variant)).map(variant => variant.price!);
   const lowestPrice = prices.length ? Math.min(...prices) : null;
   const price = money(lowestPrice);
-  const href = `#/producto/${product.id}`;
+  const href = hrefFor(`/producto/${product.id}`);
   const action = `${product.category === 'gaming' ? 'Ver paquetes' : 'Ver planes'} de ${product.name}`;
   const className = `product-card service-card service-card-${product.id}`;
   const coverClass = `service-cover artwork artwork-${product.id}`;
   const artwork = (
     <>
-      <ServiceArtwork id={product.id} name={product.name} />
+      <ServiceArtwork id={product.id} name={product.name} compact={compact} priority={priority} />
       {promotion(product) && <span className="offer-badge">Oferta activa</span>}
     </>
   );

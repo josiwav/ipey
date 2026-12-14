@@ -1,8 +1,8 @@
-name: Publicar en GitHub Pages (manual)
+name: Verificar Ipey y publicar Pages (manual)
 
-# Publicación explícita desde la interfaz o modificando el archivo de solicitud.
-# Los cambios normales de código no despliegan la web.
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -19,26 +19,36 @@ permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: ${{ github.event_name == 'pull_request' && format('ipey-pr-{0}', github.event.pull_request.number) || 'github-pages' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: ${{ github.event_name == 'push' || inputs.publicar }}
+    if: ${{ github.event_name != 'workflow_dispatch' || (inputs.publicar && github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
+    env:
+      IPEY_SITE_URL: ${{ vars.IPEY_SITE_URL }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:pages
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        if: ${{ github.event_name != 'pull_request' }}
         with:
           path: dist
+
   deploy:
+    if: ${{ github.event_name != 'pull_request' }}
     needs: build
     permissions:
       pages: write
@@ -48,8 +58,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Configurar Pages (debe estar habilitado previamente con autorización)
-        uses: actions/configure-pages@v5
-      - name: Publicar
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

@@ -17,7 +17,6 @@ const expectedTrends = [
 for (const width of [1440, 390]) {
   test(`Tendencias se mueve en bucle continuo a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    if (width === 1440) await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const trends = page.getByRole('region', { name: 'Tendencias' });
     const original = trends.locator('.trend-cycle').first();
@@ -133,7 +132,7 @@ test('movimiento reducido y fila táctil de Streaming', async ({ browser }) => {
       const start = element.getBoundingClientRect().left;
       return Math.min(...Array.from(element.children, child => Math.abs(child.getBoundingClientRect().left - start)));
     })).toBeLessThan(2);
-    await expect(streaming.getByRole('link', { name: 'Ver todos' })).toHaveAttribute('href', '#/streaming');
+    await expect(streaming.getByRole('link', { name: 'Ver todos' })).toHaveAttribute('href', '/streaming/');
     const game = page.getByRole('region', { name: 'Recargas de juegos' });
     expect((await game.locator('.gaming-banner').boundingBox())!.width).toBeCloseTo((await game.boundingBox())!.width, 0);
   } finally {
@@ -160,7 +159,7 @@ test('Ofertas se oculta, ocupa el ancho o permite deslizar según el catálogo',
   expect((await offers.locator('article').boundingBox())!.width).toBeCloseTo((await offers.boundingBox())!.width, 0);
   await expect(offers.locator('strong')).toContainText('5.00');
   await expect(offers.locator('s')).toContainText('10.00');
-  await expect(offers.getByRole('link', { name: 'Ver oferta' })).toHaveAttribute('href', '#/producto/free-fire');
+  await expect(offers.getByRole('link', { name: 'Ver oferta' })).toHaveAttribute('href', '/producto/free-fire/');
 
   count = 2;
   await page.reload();
@@ -170,4 +169,12 @@ test('Ofertas se oculta, ocupa el ancho o permite deslizar según el catálogo',
     await page.setViewportSize({ width, height: 900 });
     expect(await row.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
   }
+});
+
+test('escritorio respeta la reducción de movimiento en Tendencias', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.trend-track')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.trend-cycle[aria-hidden]')).toBeHidden();
 });

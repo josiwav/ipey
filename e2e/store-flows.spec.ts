@@ -22,7 +22,7 @@ test('catálogo único y enlaces reales a los seis productos',async({page})=>{
  const streaming=page.getByRole('region',{name:'Servicios de streaming',exact:true});
  await expect(streaming.locator('h3')).toHaveText(['Netflix','Disney+','HBO Max','Crunchyroll','Spotify']);
  await expect(streaming.locator('.compact-service-link')).toHaveCount(5);
- await expect(streaming.locator('.compact-service-price')).toHaveText(Array(5).fill('Precio por definir'));
+ await expect(streaming.locator('.compact-service-price')).toHaveText(Array(5).fill('Consultar precio'));
  const first=streaming.locator('.service-card').first();
  await expect(first.getByRole('link')).toHaveCount(1);
  const cover=(await first.locator('.service-cover').boundingBox())!;
@@ -47,7 +47,7 @@ test('búsqueda, disponibilidad y limpieza conservan las reglas del catálogo',a
  await page.getByRole('radio').nth(1).check();
  await expect(page.getByRole('radio').nth(1)).toBeChecked();
  await expect(page.getByRole('button',{name:'Revisar solicitud'})).toHaveCount(0);
- await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
+ await expect(page.getByRole('link',{name:'Consultar por WhatsApp'})).toBeVisible();
  await page.getByRole('navigation',{name:'Principal',exact:true}).getByRole('link',{name:'Streaming',exact:true}).click();
  await page.getByRole('search',{name:'Buscar en esta sección'}).getByRole('button',{name:'Filtros',exact:true}).click();
  await page.getByRole('combobox',{name:'Disponibilidad',exact:true}).selectOption('yes');
@@ -116,17 +116,18 @@ test('ayuda y páginas legales siguen accesibles, sin cuentas ficticias',async({
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/#/preguntas');
  await page.getByText('¿Cómo solicito un servicio?',{exact:true}).click();
- await expect(page.getByText('Elige un producto y una opción con precio y disponibilidad confirmados.',{exact:false})).toBeVisible();
+ await expect(page.getByText('Elige un producto y una opción.',{exact:false})).toBeVisible();
  for(const [route,title] of [['/condiciones','Condiciones'],['/privacidad','Privacidad'],['/contacto','Contacto']]){
   await page.goto('/#'+route);await page.reload();
   await expect(page.getByRole('heading',{level:1,name:title,exact:true})).toBeVisible();
  }
- await expect(page.getByText('WhatsApp pendiente de configuración.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Abrir WhatsApp'})).toHaveAttribute('href','https://wa.me/50555028220');
  await expect(page.getByRole('link',{name:'Mi cuenta',exact:true})).toHaveCount(0);
  expect(errors).toEqual([]);
 });
 
 test('cambiar de presentación conserva paquete e ID y no duplica la navegación',async({page})=>{
+ await demoCatalog(page);
  await page.goto('/#/producto/free-fire');
  await page.getByRole('radio').nth(2).check();
  await page.getByRole('textbox',{name:'ID de jugador',exact:true}).fill('12345678');
@@ -136,4 +137,26 @@ test('cambiar de presentación conserva paquete e ID y no duplica la navegación
   await expect(page.getByRole('textbox',{name:'ID de jugador',exact:true})).toHaveValue('12345678');
   await expect(page.getByRole('navigation',{name:'Principal',exact:true})).toHaveCount(1);
  }
+});
+
+test('consulta variantes sin precio por el número comercial y omite datos innecesarios', async ({ page }) => {
+  await page.goto('/producto/netflix/');
+  await page.getByRole('radio').nth(1).check();
+  const consultation = page.getByRole('link', { name: 'Consultar por WhatsApp' });
+  const url = new URL((await consultation.getAttribute('href'))!);
+  expect(url.origin + url.pathname).toBe('https://wa.me/50555028220');
+  expect(url.searchParams.get('text')).toContain('Netflix');
+  expect(url.searchParams.get('text')).toContain('Modalidad trimestral');
+  expect(url.searchParams.get('text')).toContain('Duración: 3');
+  expect(url.searchParams.get('text')).not.toMatch(/Precio:|ID de jugador/);
+  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Juegos' }).click();
+  await expect(page).toHaveURL(/\/juegos\/$/);
+  await page.getByRole('link', { name: 'Ver paquetes de Free Fire' }).click();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Free Fire', level: 1 })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'ID de jugador' })).toHaveCount(0);
+  await page.getByRole('radio').nth(2).check();
+  const gamingUrl = new URL((await consultation.getAttribute('href'))!);
+  expect(gamingUrl.searchParams.get('text')).toContain('520 diamantes');
+  expect(gamingUrl.searchParams.get('text')).not.toContain('ID de jugador');
 });

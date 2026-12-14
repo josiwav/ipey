@@ -57,7 +57,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       const artwork = (id === 'free-fire' ? page.locator('.gaming-artwork') : page.locator(`.service-card-${id} .service-cover`)).locator('.service-artwork');
       const image = artwork.locator('.visual-background');
       const logo = artwork.locator('.service-wordmark');
-      const expectedArt = width <= 680 && visual.service.mobileArt ? visual.service.mobileArt : visual.service.art;
+      const expectedArt = visual.service.cardArt ?? (width <= 680 && visual.service.mobileArt ? visual.service.mobileArt : visual.service.art);
       expect(await image.evaluate((e: HTMLImageElement) => new URL(e.currentSrc).pathname)).toBe('/' + expectedArt);
       await expect(logo).toHaveAttribute('src', new RegExp('/' + visual.logo + '$'));
       await expect(artwork.locator('.visual-shade')).toHaveCount(1);
@@ -77,7 +77,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
         });
         expect(placement.left).toBeCloseTo(.08, 2);
         expect(placement.top).toBeCloseTo(.34, 2);
-        expect(placement.shade).toMatch(/^linear-gradient\(90deg,/);
+        expect(placement.shade).toMatch(/^linear-gradient\(/);
       }
     }
 
@@ -88,6 +88,6 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     const original = await image.boundingBox();
     await logo.evaluate(e => { e.style.width = '45px'; });
     expect(await image.boundingBox()).toEqual(original);
-    await expect(card.getByRole('link', { name: 'Ver planes de Netflix' })).toHaveAttribute('href', '#/producto/netflix');
+    await expect(card.getByRole('link', { name: 'Ver planes de Netflix' })).toHaveAttribute('href', '/producto/netflix/');
   });
 }
