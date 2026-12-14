@@ -5,12 +5,11 @@ import { money, promotion, purchasable } from '../../commerce';
 import { ServiceArtwork } from './ServiceArtwork';
 
 export function ServiceCard({
-  product, horizontal = false, compact = false, priority = false,
+  product, horizontal = false, compact = false,
 }: {
   product: Product;
   horizontal?: boolean;
   compact?: boolean;
-  priority?: boolean;
 }) {
   const prices = product.variants.filter(variant => purchasable(product, variant)).map(variant => variant.price!);
   const lowestPrice = prices.length ? Math.min(...prices) : null;
@@ -21,7 +20,7 @@ export function ServiceCard({
   const coverClass = `service-cover artwork artwork-${product.id}`;
   const artwork = (
     <>
-      <ServiceArtwork id={product.id} name={product.name} compact={compact} priority={priority} />
+      <ServiceArtwork id={product.id} name={product.name} compact={compact} />
       {promotion(product) && <span className="offer-badge">Oferta activa</span>}
     </>
   );

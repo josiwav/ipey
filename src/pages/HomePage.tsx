@@ -1,5 +1,5 @@
 import { hrefFor } from '../routing';
-import { ArrowRight, Gamepad2, TvMinimalPlay } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { Store } from '../hooks/useStore';
 import { HeroDesktop } from '../components/desktop/HeroDesktop';
 import { HeroMobile } from '../components/mobile/HeroMobile';
@@ -22,10 +22,7 @@ export function HomePage({ store, presentation }: { store: Store; presentation: 
   return (
     <div className="home-page">
       {desktop ? <HeroDesktop /> : <HeroMobile />}
-      <nav className="catalog-entry" aria-label="Explorar el catálogo">
-        <a className="button" href={hrefFor('/streaming')}><TvMinimalPlay size={19} aria-hidden="true" /> Explorar streaming</a>
-        <a className="button secondary" href={hrefFor('/juegos')}><Gamepad2 size={19} aria-hidden="true" /> Ver recargas</a>
-      </nav>
+      <Trends />
       <section className="streaming-section" aria-labelledby="streaming-heading">
         <div className="section-heading">
           <div>
@@ -50,7 +47,6 @@ export function HomePage({ store, presentation }: { store: Store; presentation: 
         </section>
       )}
       <HomeOffers products={store.products} />
-      <Trends />
       <ProcessStrip />
       {!desktop && <Faq />}
     </div>

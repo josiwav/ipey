@@ -51,7 +51,7 @@ export function StreamingRow({ products, desktop }: { products: Product[]; deskt
         aria-label={desktop ? 'Tarjetas de streaming' : undefined}
         tabIndex={desktop ? 0 : undefined}
       >
-        {products.map((product, index) => <ServiceCard key={product.id} product={product} compact priority={index === 0} />)}
+        {products.map(product => <ServiceCard key={product.id} product={product} compact />)}
       </div>
       {desktop && position.overflow && (
         <div className="streaming-scroll-controls">
