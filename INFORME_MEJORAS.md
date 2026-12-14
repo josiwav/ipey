@@ -42,7 +42,7 @@ Se conservó Inter local. Las portadas del hero siguen cargando al inicio y la p
 
 - La URL de WhatsApp valida el número antes de construir un destino fijo en `https://wa.me/`. `URLSearchParams` codifica los mensajes. El ID solo se acepta con 6 a 15 dígitos en solicitudes de recarga con una modalidad configurada.
 - La interfaz usa el escape de React para el contenido. El HTML estático usa renderizado de React y escapa el JSON-LD y el XML. La CSP de producción restringe scripts y conexiones al mismo origen y bloquea formularios nativos, objetos y cambios de la URL base. El CSS en línea sigue permitido para los estilos React de las portadas.
-- Las acciones están fijadas a commits verificados. La compilación usa lectura del repositorio y evita persistir las credenciales de checkout. Solo el trabajo de despliegue recibe permisos de Pages y OIDC. Los pull requests no despliegan.
+- Las acciones están fijadas a commits verificados y usan el entorno Node.js 24 de GitHub Actions. La compilación usa lectura del repositorio y evita persistir las credenciales de checkout. Solo el trabajo de despliegue recibe permisos de Pages y OIDC. Los pull requests no despliegan.
 - `npm audit --audit-level=low` informó cero vulnerabilidades. La revisión de patrones en los archivos del proyecto no encontró claves privadas ni tokens reconocibles. Son comprobaciones puntuales del código y las dependencias disponibles en la fecha de revisión.
 
 ## Accesibilidad y pruebas
