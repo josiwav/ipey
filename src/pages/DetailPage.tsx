@@ -78,6 +78,11 @@ export function DetailPage({ product, mobile }: { product: Product; mobile: bool
                 <small id="player-help">Usa de 6 a 15 dígitos. Comprueba el ID dentro del juego.</small>
               </label>
             )}
+            {mobile ? (
+              <details className="conditions"><summary>Condiciones del servicio</summary><p>{product.conditions}</p></details>
+            ) : (
+              <div className="conditions"><h2>Condiciones del servicio</h2><p>{product.conditions}</p></div>
+            )}
             {error && <p role="alert" id="player-error" className="error">{error}</p>}
             {buying ? (
               <button className="button full review-button" type="submit">
@@ -90,11 +95,6 @@ export function DetailPage({ product, mobile }: { product: Product; mobile: bool
             ) : null}
             <p className="checkout-note">WhatsApp abre un borrador que puedes revisar antes de enviar.</p>
           </form>
-          {mobile ? (
-            <details className="conditions"><summary>Condiciones del servicio</summary><p>{product.conditions}</p></details>
-          ) : (
-            <div className="conditions"><h2>Condiciones del servicio</h2><p>{product.conditions}</p></div>
-          )}
           {buying && <OrderSummary dialog={dialog} message={message} onCancel={() => setMessage('')} />}
         </div>
       </div>

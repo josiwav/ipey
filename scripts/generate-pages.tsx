@@ -3,8 +3,7 @@ import { dirname, join } from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { business, catalog, type Product } from '../src/catalog';
-import { catalog as visuals } from '../src/data/approvedVisuals.json';
-import { questions } from '../src/data/presentation';
+import { highlights, questions } from '../src/data/presentation';
 import { indexableRoutes, pageDetails, routeUrl, siteUrl } from '../src/site';
 
 const site = siteUrl(process.env.IPEY_SITE_URL);
@@ -13,8 +12,7 @@ const absoluteUrl = (route: string) => new URL(routeUrl(route, site.pathname), s
 const href = (route: string) => routeUrl(route, site.pathname);
 const image = new URL('ipey-social.jpg', site).href;
 const products = catalog.filter(product => product.active);
-const firstStreaming = products.find(product => product.category === 'streaming');
-const leadCard = visuals.find(visual => (visual.id === 'hbo' ? 'max' : visual.id) === firstStreaming?.id)?.service.cardArt;
+const firstTrendImage = `${site.pathname}recursos/destacados/${highlights[0].art}`;
 const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 
 function ProductLinks({ items }: { items: Product[] }) {
@@ -66,7 +64,7 @@ for (const route of [...indexableRoutes, '/buscar', '/404']) {
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Ipey · Streaming y recargas de juegos" />
       <meta name="twitter:card" content="summary_large_image" />
-      {route === '/' && leadCard && <link rel="preload" as="image" href={site.pathname + leadCard} fetchPriority="high" />}
+      {route === '/' && <link rel="preload" as="image" href={firstTrendImage} fetchPriority="high" />}
     </>
   );
   const schema = route === '/' ? {

@@ -54,15 +54,8 @@ main:focus {outline:none}
 }
 
 .inline-link {color:var(--color-accent);text-decoration:underline;text-underline-offset:3px}
-.catalog-entry {display:flex;flex-wrap:wrap;gap:10px;margin-block:14px 24px}
-.catalog-entry .button {min-width:0}
-.catalog-entry .button svg,.review-button svg {color:currentColor}
-.catalog-entry .secondary {border-color:var(--color-border-hover)}
+.review-button svg {color:currentColor}
 .static-page {padding-block:24px}
 .static-page nav,.static-page footer {display:flex;flex-wrap:wrap;gap:18px;margin-bottom:24px}
 .static-page h1,.static-page p,.static-page li,.static-page dd {margin-bottom:12px}
 .static-page a {color:var(--color-accent);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:460px) {
- .catalog-entry {display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .catalog-entry .button {padding-inline:6px}
-}

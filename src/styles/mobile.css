@@ -8,7 +8,7 @@
 .mobile-navigation-row {border-top:1px solid var(--color-divider-quiet)}
 .header-mobile .primary-navigation {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
 .header-mobile .primary-navigation a {min-height:48px;font-size:14px;gap:8px}
-.mobile-menu {position:absolute;right:16px;top:62px;display:grid;gap:2px;z-index:20;width:min(290px,calc(100% - 32px));padding:8px;background:var(--color-surface);border:1px solid var(--color-border-hover);border-radius:var(--radius-card);animation:menu-in 160ms ease-out}
+.mobile-menu {position:absolute;right:16px;top:62px;display:grid;gap:2px;z-index:20;width:min(290px,calc(100% - 32px));padding:8px;background:var(--color-surface);border:1px solid transparent;border-radius:var(--radius-card);animation:menu-in 160ms ease-out}
 @keyframes menu-in {from {opacity:0;transform:translateY(-5px)} to {opacity:1;transform:translateY(0)}}
 .mobile-menu a {display:flex;align-items:center;min-height:46px;padding:10px 12px;font-size:14px}
 .mobile-layout .home-page {padding:16px 0 28px}
@@ -51,7 +51,7 @@
 .footer-mobile .footer-identity {grid-column:1/-1}
 .footer-mobile .footer-identity .brand {font-size:30px}
 .footer-mobile .footer-column h3 {font-size:15px;margin-bottom:8px}
-.footer-mobile .footer-column>a {min-height:44px;font-size:13px}
+.footer-mobile .footer-column>a {min-height:38px;font-size:13px}
 .footer-mobile .footer-bottom {border-top:1px solid var(--color-border);padding-top:18px;margin-top:22px;flex-wrap:wrap;font-size:11px;gap:14px}
 .footer-mobile .footer-bottom a {display:inline-flex;align-items:center;min-height:32px}
 .footer-mobile .trademark-note {font-size:10px;line-height:1.6;margin-top:8px}

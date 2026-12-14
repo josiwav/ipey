@@ -84,14 +84,12 @@
 }
 
 .trend-motion-control {
+  position: absolute;
+  inset-inline-end: 0;
+  min-width: 44px;
   min-height: 44px;
-  padding: 5px 10px;
-  border-radius: var(--radius-small);
-  background: var(--color-card-neutral);
-  color: var(--color-text);
-  font-size: .78rem;
+  background: transparent;
 }
-.trend-motion-control:hover { background: var(--color-border-hover); }
 
 @media (min-width: 1024px) {
   .trend-strip { --trend-width: calc((100cqw - 2 * var(--trend-gap)) / 3); }
@@ -121,9 +119,6 @@
 }
 
 .hero-mobile .platform-panels { overflow: clip; }
-.hero-mobile .platform-panels::after {
-  background: linear-gradient(0deg, rgb(11 11 12 / .94), rgb(11 11 12 / .55) 39%, rgb(11 11 12 / .16) 68%);
-}
 
 .hero-mobile .hero-copy {
   width: 100%;
@@ -216,7 +211,12 @@
 }
 
 .home-page :is(.trends-section, .streaming-section) .service-artwork .visual-shade {
-  background: linear-gradient(105deg, rgb(8 9 16 / .91) 0%, rgb(8 9 16 / .68) 34%, rgb(8 9 16 / .1) 88%);
+  background:
+    linear-gradient(108deg,
+      #080910ed -25%, #080910cc 0%, #080910a8 24%, #08091073 48%, #08091040 74%, #0809101a 100%, #08091000 125%),
+    radial-gradient(ellipse 115% 180% at -12% 68%,
+      #08091080 0%, #08091040 48%, #08091000 110%),
+    linear-gradient(176deg, #0809100d -20%, #08091018 38%, #08091066 125%);
 }
 
 .mobile-layout .home-service-row .service-cover {
@@ -276,21 +276,21 @@
 
 .compact-service-details {
   display: flex;
-  align-items: start;
-  flex-wrap: wrap;
-  gap: 3px 10px;
-  padding: 10px 8px 12px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 2px 8px;
   color: var(--color-muted);
 }
 
 .home-page .service-card-compact h3 {
   flex: 1;
-  min-width: min(100%, 80px);
-  font-size: .88rem;
+  min-width: 0;
+  overflow: hidden;
+  font-size: .78rem;
   font-family: var(--ipey-font);
   font-weight: 600;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .compact-service-price {

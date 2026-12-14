@@ -7,6 +7,14 @@ for(const [width,height] of [[1280,800],[1440,900],[1672,941],[1920,1080],[320,7
   const mobile=width<1024;
   await expect(page.locator(mobile?'.hero-mobile':'.hero-desktop')).toBeVisible();
   await expect(page.locator('.platform-panel')).toHaveCount(6);
+  const sections = page.locator('.home-page > section:not(.faq)');
+  await expect(sections).toHaveCount(5);
+  await expect(sections.nth(0)).toHaveClass(mobile ? 'hero-mobile' : 'hero-desktop');
+  await expect(sections.nth(1)).toHaveClass('trends-section');
+  await expect(sections.nth(2)).toHaveClass('streaming-section');
+  await expect(sections.nth(3)).toHaveClass('gaming-section');
+  await expect(sections.nth(4)).toHaveClass('process-strip');
+  await expect(page.locator('.home-page > nav')).toHaveCount(0);
   await expect(page.getByRole('navigation',{name:'Principal',exact:true})).toHaveCount(1);
   await expect(page.getByRole('navigation',{name:'Categorías',exact:true})).toHaveCount(0);
   const cards=page.locator('.streaming-section .service-card');
